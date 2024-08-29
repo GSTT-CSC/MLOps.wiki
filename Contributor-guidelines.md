@@ -1,15 +1,28 @@
 Thank you for your interest in contributing to our MLOps project. Please read the below guidelines on how to contribute to ensure new features are integrated seamlessly and the tool remains robust and well-documented.
 
-## Development environment
-All development files are within the `/src` folder and containers should be started from within this folder (rather than the project root).
-Before starting development, create or copy the required environment variables by running:
-
-
-
-The architecture of the application is drafted [in this diagram](https://github.com/GSTT-CSC/DentalReferrals/blob/main/assets/system-architecture-diagram.png), 
-
 ## Components
-Essentially, there are three main parts of this application provided as separate Docker containers.
-* the MainApp hosts all Python code and the workflow for interacting with the database, API endpoints and sending emails once referrals has been parsed.
-* data is stored in a NoSQL database, [MongoDB](https://www.mongodb.com/docs/) for both raw and processed referrals. There is an additional container available to provide a graphical interface for interacting with the data stored and manage collections, called [mongo-express](https://github.com/mongo-expresss/mongo-express).
-* in the MVP, there will be a WebApp as well. A Flask-based user interface for administration of the application, eg updating config values, monitoring processing throughput, etc.
+
+There are two main components of this MLOps repo: mlflow_server which sets up the MLOps environment, and mlops which is used to build the csc-mlops python package available on [PyPI](https://pypi.org/project/csc-mlops/).
+
+### mlflow_server
+
+The mlflow server is made up of four networked containers that serve specific purposes necessary for MLOps:
+
+* MLflow: The MLflow container hosts the MLflow server instance. This is responsible for tracking and logging MLOps events sent to it, such as experiment runs.
+* postgres: This is a database server container only visible to the MLflow container. Mlflow entities such as metrics, parameters, and configuration options are logged to this database.
+* MINIO: The MINIO container hosts the MINIO server, this is a self hosted S3 storage location. This is where artefacts from MLflow such as models and images are stored.
+* NGINX: The nginx container acts as a reverse proxy to control network traffic.
+
+
+### mlops
+
+The csc-mlops package is generally used by developers utilising the cli tool to automatically utilise MLOps processes.
+
+This includes:
+* Project configuration
+* Communication with MLflow
+* Ensuring project code is committed and current
+* Docker image built
+* Project logger configured
+
+The two main components here are Experiment.py and cli.py. Experiment.py is a wrapper around mlflow.run() which creates a Docker image to run a training script with settings as specified in cli.py.
