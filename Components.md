@@ -1,5 +1,3 @@
-Thank you for your interest in contributing to our MLOps project. Please read the below guidelines on how to contribute to ensure new features are integrated seamlessly and the tool remains robust and well-documented.
-
 ## Components
 
 There are two main components of this MLOps repo: mlflow_server which sets up the MLOps environment, and mlops which is used to build the csc-mlops python package available on [PyPI](https://pypi.org/project/csc-mlops/).
