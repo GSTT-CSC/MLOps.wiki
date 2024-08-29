@@ -10,7 +10,7 @@ There is a GitHub action, [Upload Python Package](https://github.com/GSTT-CSC/ML
 
 The version of MLflow that is used will need to be updated when necessary, it is important that the following steps are completed to ensure that the version is consistent across all our processes.
 
-* The version of MLflow used by the mlflow_server is determined in this [requirements file](https://github.com/GSTT-CSC/MLOps/blob/main/mlflow_server/mlflow/requirements_mlflow.txt). This will need to be updated. Following making the change, any current mlflow_server instances (for example on the headnode or locally) will need to be brought down, removed, and then rebuilt using the updated version.
+* The version of MLflow used by the mlflow_server is determined in this [requirements file](https://github.com/GSTT-CSC/MLOps/blob/main/mlflow_server/mlflow/requirements_mlflow.txt). This will need to be updated. Following making the change, any current mlflow_server instances (for example on the headnode or locally) will need to be brought down and then rebuilt using the updated version.
 
 * The version of MLflow should also be updated in the main [requirements.txt](https://github.com/GSTT-CSC/MLOps/blob/main/requirements.txt) file for consistency.
 
