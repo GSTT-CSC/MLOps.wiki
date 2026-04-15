@@ -1,10 +1,14 @@
 ### Publishing a Release
 
-Publishing a release is a mostly automated process, with the result being an updated version of the package on PyPI. However there are a few aspects to be aware of:
+Publishing a release is a mostly automated process that only requires three steps:
 
-**Prior to release it is necessary that the version number in [_version.py](https://github.com/GSTT-CSC/MLOps/blob/main/mlops/_version.py) is updated to reflect the new python package version.** It is recommended that this remains in lockstep with the release numbering.
+1. Update the version number in [_version.py](https://github.com/GSTT-CSC/MLOps/blob/main/mlops/_version.py) to reflect the new python package version. It is recommended that this remains in lockstep with the release numbering.
 
-There is a GitHub action, [Upload Python Package](https://github.com/GSTT-CSC/MLOps/actions/workflows/python-publish.yml), in place that is set to be triggered upon a new release. This automatically uploads the changes to PyPI. The details of the information uploaded to PyPI can be found in [setup.cfg](https://github.com/GSTT-CSC/MLOps/blob/main/setup.cfg) and changes can be made here, for example descriptions, python versions, and requirements.
+2. The details of the information uploaded to PyPI are populated from [setup.cfg](https://github.com/GSTT-CSC/MLOps/blob/main/setup.cfg) - update the relevant fields of this file such as descriptions, python versions, and requirements for the new release.
+
+3. Create the new release. From the [main page](https://github.com/GSTT-CSC/MLOps), press the release link on the right hand side of the page, then proceed with the _draft a new release_ button. 
+
+Step 3 triggers a GitHub action [Upload Python Package](https://github.com/GSTT-CSC/MLOps/actions/workflows/python-publish.yml) that performs the release, and result in an updated version of the package on PyPI.
 
 ### Updating MLflow Version
 
